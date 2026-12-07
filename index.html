@@ -806,6 +806,29 @@
       font-size: 0.92rem;
     }
 
+    .form-feedback-pebble.is-error {
+      background-color: var(--buttercream);
+    }
+
+    .form-honeypot {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .pico-submit-pill:disabled {
+      cursor: wait;
+      opacity: 0.7;
+      transform: none;
+      box-shadow: none;
+    }
+
     .retro-footer-section {
       padding: 2.75rem 0 4.5rem;
     }
@@ -1223,7 +1246,11 @@
           </p>
         </header>
 
-        <form id="collaborate-form">
+        <form id="collaborate-form" name="collaborate" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="collaborate">
+          <p class="form-honeypot" aria-hidden="true">
+            <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
           <div class="pico-grid-2">
             <label class="pico-field-label" for="sender-name">
               Name
@@ -1244,7 +1271,7 @@
         </form>
 
         <div id="form-confirmation" class="form-feedback-pebble" role="status" aria-live="polite">
-          <strong>● Message logged!</strong>
+          <strong id="form-confirmation-title">Message sent!</strong>
           <span id="form-confirmation-text" style="display: block; margin-top: 0.25rem;"></span>
         </div>
       </article>
@@ -1675,16 +1702,46 @@
       }
       const form = document.getElementById('collaborate-form');
       const feedback = document.getElementById('form-confirmation');
+      const feedbackTitle = document.getElementById('form-confirmation-title');
       const feedbackText = document.getElementById('form-confirmation-text');
 
-      if (form && feedback && feedbackText) {
-        form.addEventListener('submit', function (e) {
+      if (form && feedback && feedbackTitle && feedbackText) {
+        form.addEventListener('submit', async function (e) {
           e.preventDefault();
-          const name = document.getElementById('sender-name').value.trim();
-          const email = document.getElementById('sender-email').value.trim();
-          feedbackText.textContent = `Thanks, ${name || 'friend'}! Your project brief from ${email} has been logged — Iván will reply shortly.`;
-          feedback.style.display = 'block';
-          form.reset();
+          if (!form.reportValidity()) return;
+
+          const submitButton = form.querySelector('button[type="submit"]');
+          const originalButtonText = submitButton.textContent;
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending...';
+          feedback.style.display = 'none';
+          feedback.classList.remove('is-error');
+
+          try {
+            const formData = new FormData(form);
+            const response = await fetch('/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams(formData).toString()
+            });
+
+            if (!response.ok) {
+              throw new Error('Netlify Forms returned an unsuccessful response.');
+            }
+
+            feedbackTitle.textContent = '● Message sent!';
+            feedbackText.textContent = 'Thanks for reaching out. Your project inquiry has been received — Iván will reply shortly.';
+            feedback.style.display = 'block';
+            form.reset();
+          } catch (error) {
+            feedbackTitle.textContent = 'Message not sent';
+            feedbackText.textContent = 'Something went wrong while sending your message. Please try again or contact me through the links below.';
+            feedback.classList.add('is-error');
+            feedback.style.display = 'block';
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+          }
         });
       }
     })();
