@@ -39,7 +39,7 @@ Los efectos visuales se generan en el navegador:
 - `IntersectionObserver` reduce el trabajo de animación de separadores fuera del área visible.
 - Se consulta `prefers-reduced-motion` para evitar animaciones no esenciales cuando el sistema solicita movimiento reducido.
 - Google Fonts carga Playfair Display y Press Start 2P; las fuentes de sistema sirven como alternativas.
-- El formulario de contacto actual muestra una confirmación local en el navegador. No envía el mensaje a un servicio externo.
+- El formulario de contacto utiliza Netlify Forms para recibir los envíos; JavaScript gestiona el estado de envío, la confirmación y los errores en la interfaz.
 
 ## Publicación
 
