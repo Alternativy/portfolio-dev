@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iván González (Alternativy) — Frontend Developer & Creative Technologist</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    
+    :root {
+      --bg-paper: #f4f4f1;
+      --surface-card: rgba(255, 255, 255, 0.94);
+      --ink: #141413;
+      --ink-muted: #454742;
+      --powder-blue: #d8e6f3;
+      --cobalt-ink: #1b499e;
+      --pistachio: #d9ead3;
+      --pistachio-ink: #1f5132;
+      --buttercream: #f2ebd9;
+      --butter-ink: #6a5219;
+
+      --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+
+      --radius-pill: 999px;
+      --radius-pebble: 34px;
+      --radius-inner: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      
+      background-image:
+        radial-gradient(ellipse 85% 42% at 14% 12%, rgba(216, 230, 243, 0.72) 0%, transparent 72%),
+        radial-gradient(ellipse 80% 44% at 86% 36%, rgba(217, 234, 211, 0.66) 0%, transparent 72%),
+        radial-gradient(ellipse 88% 46% at 22% 66%, rgba(242, 235, 217, 0.76) 0%, transparent 74%),
+        radial-gradient(ellipse 82% 40% at 82% 92%, rgba(216, 230, 243, 0.58) 0%, transparent 72%),
+        linear-gradient(180deg, #f4f4f1 0%, #eef2f5 30%, #eff5ef 60%, #f5efe4 85%, #f4f4f1 100%);
+      background-attachment: fixed;
+      line-height: 1.58;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #bent-space-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    #bent-space-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.055;
+      mix-blend-mode: multiply;
+    }
+
+    main, header, section, footer, nav {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .serif-display {
+      font-family: var(--font-serif);
+      letter-spacing: -0.025em;
+    }
+
+    .swiss-tag {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .liquid-heading {
+      display: inline-block;
+      transition: letter-spacing 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: default;
+    }
+
+    .liquid-heading:hover {
+      filter: url(#liquid-type-warp);
+      letter-spacing: 0.006em;
+    }
+
+    .kinetic-link {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .kinetic-char {
+      display: inline-block;
+      transform-origin: bottom center;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    .kinetic-link:hover .kinetic-char {
+      transform: scaleY(1.26) skewX(-12deg);
+      color: var(--cobalt-ink);
+    }
+
+    .organic-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-card);
+      border: 1.4px solid var(--ink);
+      box-shadow: 0 4px 12px rgba(20, 20, 19, 0.06), 2px 3px 0 var(--ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .organic-pill-badge span {
+      background-color: var(--powder-blue);
+      padding: 0.16rem 0.68rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--ink);
+    }
+
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(244, 244, 241, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.85rem 0 0.75rem;
+    }
+
+    .navbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.05rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-card);
+      border: 1.4px solid var(--ink);
+      box-shadow: 2px 3px 0 var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .brand-pill:hover {
+      background-color: var(--buttercream);
+      transform: translate(-1px, -2px);
+    }
+
+    .nav-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-pill-item {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.44rem 0.95rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(20, 20, 19, 0.2);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-pill-item:hover {
+      background-color: var(--powder-blue);
+      border-color: var(--ink);
+    }
+
+    .nav-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.48rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink);
+      color: #ffffff;
+      border: 1.4px solid var(--ink);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-cta-pill:hover {
+      background-color: var(--pistachio);
+      color: var(--ink);
+      transform: translate(-1px, -2px);
+      box-shadow: 2px 3px 0 var(--ink);
+    }
+
+    .navbar-wavy-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      width: 100%;
+      height: 14px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .hero-section {
+      padding: 4rem 0 2.75rem;
+    }
+
+    .hero-split-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .hero-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.7rem, 5.2vw, 4.55rem);
+      font-weight: 900;
+      line-height: 1.04;
+      margin: 1.1rem 0 1.2rem;
+      color: var(--ink);
+    }
+
+    .wavy-pill-highlight {
+      position: relative;
+      display: inline-block;
+      font-style: italic;
+      font-weight: 400;
+      background-color: rgba(216, 230, 243, 0.85);
+      padding: 0.04em 0.55em 0.16em;
+      border-radius: var(--radius-pill);
+    }
+
+    .wavy-pill-highlight svg {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: -4px;
+      width: 88%;
+      height: 10px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .hover-instruction-pill {
+      display: inline-block;
+      padding: 0.32rem 0.88rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(27, 73, 158, 0.3);
+      color: var(--cobalt-ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-bio-block {
+      position: relative;
+      padding-left: 1.75rem;
+      margin-bottom: 1.85rem;
+      max-width: 580px;
+    }
+
+    .hero-bio-wave-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 20px;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .hero-bio-text {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      line-height: 1.66;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-primary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink);
+      color: #ffffff;
+      border: 1.5px solid var(--ink);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary-pill:hover {
+      background-color: var(--powder-blue);
+      color: var(--ink);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+
+    .btn-secondary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-card);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary-pill:hover {
+      background-color: var(--buttercream);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+
+    .live-deploys-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mini-deploy-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(20, 20, 19, 0.28);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mini-deploy-pill:hover {
+      background-color: var(--pistachio);
+      border-color: var(--ink);
+    }
+
+    .phyllotaxis-card {
+      background-color: var(--surface-card);
+      border: 1.75px solid var(--ink);
+      border-radius: 38px;
+      padding: 1.35rem;
+      box-shadow: 0 14px 30px rgba(20, 20, 19, 0.08), 5px 6px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .pixel-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-pixel);
+      font-size: 8.5px;
+      color: var(--ink);
+    }
+
+    .pixel-angle-pill {
+      padding: 0.3rem 0.68rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--pistachio);
+      border: 1.4px solid var(--ink);
+      font-family: var(--font-pixel);
+      font-size: 8px;
+    }
+
+    .card-wavy-divider {
+      display: block;
+      width: 100%;
+      height: 12px;
+      margin: 0.45rem 0 0.7rem;
+      pointer-events: none;
+    }
+
+    .phyllotaxis-viewport {
+      border-radius: 26px;
+      border: 1.5px solid var(--ink);
+      background: radial-gradient(circle at 50% 50%, var(--buttercream) 0%, var(--powder-blue) 60%, var(--pistachio) 100%);
+      height: 285px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pixel-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+
+    .pixel-metric-pebble {
+      background-color: var(--bg-paper);
+      border: 1.4px solid var(--ink);
+      border-radius: 22px;
+      padding: 0.7rem 0.4rem;
+      text-align: center;
+    }
+
+    .pixel-metric-num {
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .pixel-metric-lbl {
+      font-family: var(--font-pixel);
+      font-size: 6.5px;
+      color: var(--ink-muted);
+      margin-top: 0.4rem;
+      line-height: 1.4;
+    }
+
+    .pixel-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-pixel);
+      font-size: 7.5px;
+      color: var(--ink);
+      margin-top: 0.25rem;
+    }
+
+    .fourier-divider-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 0.35rem 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .fourier-divider-svg {
+      display: block;
+      width: 100%;
+      height: 76px;
+      overflow: visible;
+    }
+
+    .projects-section {
+      padding: 3rem 0 3.25rem;
+    }
+
+    .section-header-block {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 1.65rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 14px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .projects-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.65rem;
+    }
+
+    @media (max-width: 820px) {
+      .projects-grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-pebble-card {
+      background-color: var(--surface-card);
+      border: 1.6px solid var(--ink);
+      border-radius: var(--radius-pebble);
+      padding: 2.1rem 1.75rem 1.55rem;
+      box-shadow: 0 12px 26px rgba(20, 20, 19, 0.06), 4px 5px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .project-pebble-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(20, 20, 19, 0.1), 6px 7px 0 var(--ink);
+    }
+
+    .card-wavy-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 20px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .category-pill {
+      display: inline-block;
+      padding: 0.26rem 0.82rem;
+      border-radius: var(--radius-pill);
+      border: 1.2px solid var(--ink);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .index-pill {
+      padding: 0.2rem 0.62rem;
+      border-radius: var(--radius-pill);
+      border: 1.2px solid var(--ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      background-color: var(--bg-paper);
+    }
+
+    .project-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.88rem;
+      font-weight: 700;
+      line-height: 1.14;
+      margin: 0 0 0.65rem;
+    }
+
+    .project-card-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .project-card-desc {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.15rem;
+      line-height: 1.6;
+    }
+
+    .tech-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tech-pill {
+      padding: 0.24rem 0.74rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-paper);
+      border: 1px solid rgba(20, 20, 19, 0.24);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .card-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 0.35rem;
+    }
+
+    .launch-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.46rem 1rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink);
+      color: #ffffff;
+      border: 1.3px solid var(--ink);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .launch-pill-btn:hover {
+      background-color: var(--powder-blue);
+      color: var(--ink);
+      transform: translate(-1px, -2px);
+      box-shadow: 2px 3px 0 var(--ink);
+    }
+
+    .collaborate-section {
+      padding: 3rem 0 3.25rem;
+    }
+
+    .pico-form-card {
+      max-width: 780px;
+      margin: 1.15rem auto 0;
+      background-color: var(--surface-card);
+      border: 1.6px solid var(--ink);
+      border-radius: 38px;
+      padding: 2.35rem 2rem;
+      box-shadow: 0 12px 28px rgba(20, 20, 19, 0.06), 5px 6px 0 var(--ink);
+    }
+
+    .pico-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .pico-field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .pico-pill-input {
+      display: block;
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.82rem 1.2rem;
+      border-radius: var(--radius-pill);
+      border: 1.4px solid var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pico-pebble-textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: 26px;
+      border: 1.4px solid var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pico-pill-input:focus,
+    .pico-pebble-textarea:focus {
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px var(--powder-blue);
+    }
+
+    .pico-submit-pill {
+      display: block;
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink);
+      color: #ffffff;
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pico-submit-pill:hover {
+      background-color: var(--pistachio);
+      color: var(--ink);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+
+    .form-feedback-pebble {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.4rem;
+      border-radius: 26px;
+      background-color: var(--pistachio);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .retro-footer-section {
+      padding: 2.75rem 0 4.5rem;
+    }
+
+    .nes-pebble-box {
+      position: relative;
+      max-width: 1040px;
+      margin: 1.5rem auto 0;
+      background-color: var(--surface-card);
+      border: 2px solid var(--ink);
+      border-radius: 38px;
+      padding: 2.25rem 1.85rem 1.85rem;
+      box-shadow: 0 12px 28px rgba(20, 20, 19, 0.06), 5px 6px 0 var(--ink);
+      font-family: var(--font-pixel);
+    }
+
+    .nes-floating-title-pill {
+      position: absolute;
+      top: -17px;
+      left: 1.75rem;
+      padding: 0.42rem 1rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--powder-blue);
+      border: 1.75px solid var(--ink);
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--ink);
+    }
+
+    .nes-footer-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .nes-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.58rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      box-shadow: 2px 3px 0 var(--ink);
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-pixel);
+      font-size: 8.5px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    @keyframes pixelMicroShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-2px, -1px) rotate(-1deg); }
+      50% { transform: translate(2px, 1px) rotate(1deg); }
+      75% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+    }
+
+    .nes-pill-btn:hover,
+    .nes-floating-title-pill:hover {
+      animation: pixelMicroShake 0.32s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-type-warp" x="-12%" y="-18%" width="124%" height="136%">
+        <feTurbulence id="type-turbulence" type="fractalNoise" baseFrequency="0.022 0.055" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <filter id="paperDisplacement" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="14" result="blobNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="blobNoise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <filter id="cottonPaperGrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" />
+      </filter>
+    </defs>
+  </svg>
+
+  <svg id="paper-grain-overlay" aria-hidden="true">
+    <rect width="100%" height="100%" filter="url(#cottonPaperGrain)" />
+  </svg>
+
+  <div id="bent-space-backdrop" aria-hidden="true">
+    <svg id="bent-space-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+
+  <nav class="site-navbar" aria-label="Primary Navigation">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand-pill kinetic-link">ALTERNATIVY // IVÁN GONZÁLEZ</a>
+
+      <ul class="nav-links-row">
+        <li><a href="#projects" class="nav-pill-item kinetic-link">PROJECTS</a></li>
+        <li><a href="#collaborate" class="nav-pill-item kinetic-link">COLLABORATE</a></li>
+        <li>
+          <a href="https://ivangonzalez.netlify.app/" target="_blank" rel="noopener noreferrer" class="nav-cta-pill">
+            AUDIOVISUAL REEL ↗
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <svg class="navbar-wavy-underline" viewBox="0 0 1440 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0 7 Q 60 1, 120 7 T 240 7 T 360 7 T 480 7 T 600 7 T 720 7 T 840 7 T 960 7 T 1080 7 T 1200 7 T 1320 7 T 1440 7"
+            fill="none" stroke="#141413" stroke-width="1.35" />
+    </svg>
+  </nav>
+
+  <header id="top" class="hero-section">
+    <div class="container hero-split-grid">
+      
+      <div>
+        <div class="organic-pill-badge">
+          Frontend &amp; Creative Tech
+        </div>
+
+        <h1 class="hero-title liquid-heading" id="hero-liquid-title">
+          Engineering
+          <span class="wavy-pill-highlight">
+            tactile web interfaces
+            <svg viewBox="0 0 260 10" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 2 5 Q 18 0.5, 34 5 T 66 5 T 98 5 T 130 5 T 162 5 T 194 5 T 226 5 T 258 5"
+                    fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>,
+          shaders &amp; creative tools.
+        </h1>
+
+        <div class="hero-bio-block">
+          
+          <svg class="hero-bio-wave-spine" viewBox="0 0 20 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 10 0 Q 18 15, 10 30 T 10 60 T 10 90 T 10 120" fill="none" stroke="#141413" stroke-width="2" stroke-linecap="round" />
+            <path d="M 5 0 Q 13 15, 5 30 T 5 60 T 5 90 T 5 120" fill="none" stroke="#1b499e" stroke-width="1.1" stroke-opacity="0.5" stroke-linecap="round" />
+          </svg>
+          <p class="hero-bio-text">
+            I'm <strong>Iván González (Alternativy)</strong> — a frontend developer and creative technologist bridging clean <strong>HTML/CSS/JS</strong> architecture with real-time <strong>3D shaders</strong>, mathematical curves, and <strong>audiovisual post-production</strong> craft.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary-pill">Selected Works ↓</a>
+          <a href="https://ivangonzalez.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-secondary-pill">
+            Portfolio Audiovisual ↗
+          </a>
+        </div>
+
+        <div class="live-deploys-strip">
+          <span class="swiss-tag" style="color: var(--ink-muted); margin-right: 0.25rem;">Live Deploys:</span>
+          <a href="https://curvaturas.netlify.app/" target="_blank" rel="noopener noreferrer" class="mini-deploy-pill">curvaturas.netlify.app ↗</a>
+          <a href="https://matchempleos.com.ar" target="_blank" rel="noopener noreferrer" class="mini-deploy-pill">matchempleos.com.ar ↗</a>
+          <a href="https://opticareyesbsas.com.ar" target="_blank" rel="noopener noreferrer" class="mini-deploy-pill">opticareyesbsas.com.ar ↗</a>
+          <a href="https://ivangonzalez.netlify.app/" target="_blank" rel="noopener noreferrer" class="mini-deploy-pill">ivangonzalez.netlify.app ↗</a>
+        </div>
+      </div>
+
+      <aside class="phyllotaxis-card" aria-label="Abstract botanical illustration">
+        <div class="pixel-card-header">
+
+        </div>
+
+        <svg class="card-wavy-divider" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 6 Q 15 1, 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6"
+                fill="none" stroke="#141413" stroke-width="1.4" />
+        </svg>
+
+        <div class="phyllotaxis-viewport">
+          <svg viewBox="0 0 420 260" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract botanical spiral illustration">
+            <g filter="url(#paperDisplacement)" opacity="0.82">
+              <circle cx="115" cy="122" r="82" fill="#d9ead3" />
+              <circle cx="305" cy="136" r="80" fill="#d8e6f3" />
+              <ellipse cx="210" cy="176" rx="116" ry="52" fill="#f2ebd9" />
+            </g>
+
+            <g id="phyllotaxis-spiral" transform="translate(210, 130)"></g>
+
+            <g fill="none" stroke="#141413" stroke-opacity="0.45" stroke-width="1.35">
+              <path d="M 16 130 C 110 24, 310 236, 404 130" />
+              <path d="M 16 146 C 125 44, 295 216, 404 114" />
+              <circle cx="210" cy="130" r="76" stroke-dasharray="4 4" />
+              <circle cx="210" cy="130" r="106" stroke-dasharray="2 5" />
+            </g>
+
+            <rect x="168" y="114" width="84" height="32" rx="16" ry="16" fill="#ffffff" stroke="#141413" stroke-width="1.75" />
+          </svg>
+        </div>
+
+        <div class="pixel-metrics-grid">
+        </div>
+
+        <svg class="card-wavy-divider" style="margin: 0.7rem 0 0.35rem;" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 6 Q 15 11, 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6"
+                fill="none" stroke="#141413" stroke-width="1.4" />
+        </svg>
+
+        <div class="pixel-card-footer">
+
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <div class="fourier-divider-wrap" data-divider-id="div-1" role="button" tabindex="0" aria-label="Animated wave divider. Activate to shift its phase.">
+    <svg class="fourier-divider-svg" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <div class="section-header-block">
+        <div>
+          <div class="organic-pill-badge" style="margin-bottom: 0.55rem;">
+            Selected projects
+          </div>
+          <h2 class="serif-display liquid-heading" style="font-size: clamp(2.25rem, 4.3vw, 3.35rem); font-weight: 900; margin: 0; line-height: 1.04;">
+            Selected Works &amp; Live Builds
+          </h2>
+        </div>
+        <p style="color: var(--ink-muted); font-size: 0.92rem; max-width: 390px; margin: 0;">
+          Production web applications, generative Fourier curve tools, Three.js WebGL scenes, and vertical cinema post-production reels.
+        </p>
+
+        <svg class="section-header-wave" viewBox="0 0 1180 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 7 Q 29.5 1, 59 7 T 118 7 T 177 7 T 236 7 T 295 7 T 354 7 T 413 7 T 472 7 T 531 7 T 590 7 T 649 7 T 708 7 T 767 7 T 826 7 T 885 7 T 944 7 T 1003 7 T 1062 7 T 1121 7 T 1180 7"
+                fill="none" stroke="#141413" stroke-width="1.35" />
+        </svg>
+      </div>
+
+      <div class="projects-grid-2x2">
+        
+        <article class="project-pebble-card">
+          <svg class="card-wavy-ribbon" viewBox="0 0 560 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 0 0 L 560 0 L 560 12 Q 525 19, 490 12 T 420 12 T 350 12 T 280 12 T 210 12 T 140 12 T 70 12 T 0 12 Z" fill="#f2ebd9" />
+            <path d="M 0 12 Q 35 5, 70 12 T 140 12 T 210 12 T 280 12 T 350 12 T 420 12 T 490 12 T 560 12" fill="none" stroke="#141413" stroke-width="1.3" />
+          </svg>
+
+          <div>
+            <div class="card-meta-row">
+              <span class="category-pill" style="background-color: var(--buttercream);">Generative Math &amp; Canvas</span>
+              <span class="index-pill">01</span>
+            </div>
+            <h3 class="project-card-title liquid-heading">
+              <a href="https://curvaturas.netlify.app/" target="_blank" rel="noopener noreferrer">
+                Curvaturas — Fourier Wave Lab ↗
+              </a>
+            </h3>
+            <p class="project-card-desc">
+              Generative wave-design tool with customizable palettes and high-resolution PNG export.
+            </p>
+            <div class="tech-pills-wrap">
+              
+              <span class="tech-pill">HTML5 Canvas</span>
+              <span class="tech-pill">PNG Export</span>
+              <span class="tech-pill">Brand Palettes</span>
+            </div>
+          </div>
+
+          <div>
+            <svg class="card-wavy-divider" style="margin: 0 0 0.45rem;" viewBox="0 0 500 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 0 6 Q 25 1, 50 6 T 100 6 T 150 6 T 200 6 T 250 6 T 300 6 T 350 6 T 400 6 T 450 6 T 500 6"
+                    fill="none" stroke="#141413" stroke-width="1.15" />
+            </svg>
+            <div class="card-actions-bar">
+              <a href="https://curvaturas.netlify.app/" target="_blank" rel="noopener noreferrer" class="launch-pill-btn">
+                Launch Live App ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-pebble-card">
+          <svg class="card-wavy-ribbon" viewBox="0 0 560 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 0 0 L 560 0 L 560 12 Q 525 19, 490 12 T 420 12 T 350 12 T 280 12 T 210 12 T 140 12 T 70 12 T 0 12 Z" fill="#d8e6f3" />
+            <path d="M 0 12 Q 35 5, 70 12 T 140 12 T 210 12 T 280 12 T 350 12 T 420 12 T 490 12 T 560 12" fill="none" stroke="#141413" stroke-width="1.3" />
+          </svg>
+
+          <div>
+            <div class="card-meta-row">
+              <span class="category-pill" style="background-color: var(--powder-blue);">Full-Stack Vanilla Web App</span>
+              <span class="index-pill">02</span>
+            </div>
+            <h3 class="project-card-title liquid-heading">
+              <a href="https://matchempleos.com.ar" target="_blank" rel="noopener noreferrer">
+                Match Empleos ↗
+              </a>
+            </h3>
+            <p class="project-card-desc">
+              Swipe-based job-matching web app built exclusively with vanilla HTML, CSS, and JavaScript, Supabase, and Gemini Edge Functions.
+            </p>
+            <div class="tech-pills-wrap">
+              <span class="tech-pill">Vanilla HTML/CSS/JS</span>
+              <span class="tech-pill">Supabase</span>
+              <span class="tech-pill">Gemini Edge AI</span>
+              <span class="tech-pill">Swipe UX</span>
+            </div>
+          </div>
+
+          <div>
+            <svg class="card-wavy-divider" style="margin: 0 0 0.45rem;" viewBox="0 0 500 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 0 6 Q 25 1, 50 6 T 100 6 T 150 6 T 200 6 T 250 6 T 300 6 T 350 6 T 400 6 T 450 6 T 500 6"
+                    fill="none" stroke="#141413" stroke-width="1.15" />
+            </svg>
+            <div class="card-actions-bar">
+              <a href="https://matchempleos.com.ar" target="_blank" rel="noopener noreferrer" class="launch-pill-btn">
+                Visit Live Site ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-pebble-card">
+          <svg class="card-wavy-ribbon" viewBox="0 0 560 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 0 0 L 560 0 L 560 12 Q 525 19, 490 12 T 420 12 T 350 12 T 280 12 T 210 12 T 140 12 T 70 12 T 0 12 Z" fill="#d9ead3" />
+            <path d="M 0 12 Q 35 5, 70 12 T 140 12 T 210 12 T 280 12 T 350 12 T 420 12 T 490 12 T 560 12" fill="none" stroke="#141413" stroke-width="1.3" />
+          </svg>
+
+          <div>
+            <div class="card-meta-row">
+              <span class="category-pill" style="background-color: var(--pistachio);">3D WebGL &amp; Spatial Web</span>
+              <span class="index-pill">03</span>
+            </div>
+            <h3 class="project-card-title liquid-heading">
+              <a href="https://opticareyesbsas.com.ar" target="_blank" rel="noopener noreferrer">
+                Óptica Reyes — Three.js Water Tank ↗
+              </a>
+            </h3>
+            <p class="project-card-desc">
+              Interactive Three.js 3D water tank with floating glasses and spatial web experience crafted for the Monte Grande relocation.
+            </p>
+            <div class="tech-pills-wrap">
+              <span class="tech-pill">Three.js</span>
+              <span class="tech-pill">3D Water Tank</span>
+              <span class="tech-pill">Floating Eyewear</span>
+              <span class="tech-pill">Monte Grande</span>
+            </div>
+          </div>
+
+          <div>
+            <svg class="card-wavy-divider" style="margin: 0 0 0.45rem;" viewBox="0 0 500 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 0 6 Q 25 1, 50 6 T 100 6 T 150 6 T 200 6 T 250 6 T 300 6 T 350 6 T 400 6 T 450 6 T 500 6"
+                    fill="none" stroke="#141413" stroke-width="1.15" />
+            </svg>
+            <div class="card-actions-bar">
+              <a href="https://opticareyesbsas.com.ar" target="_blank" rel="noopener noreferrer" class="launch-pill-btn">
+                Launch 3D Tank ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-pebble-card">
+          <svg class="card-wavy-ribbon" viewBox="0 0 560 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 0 0 L 560 0 L 560 12 Q 525 19, 490 12 T 420 12 T 350 12 T 280 12 T 210 12 T 140 12 T 70 12 T 0 12 Z" fill="#141413" />
+          </svg>
+
+          <div>
+            <div class="card-meta-row">
+              <span class="category-pill" style="background-color: var(--ink); color: #ffffff;">3D, VFX &amp; Vertical Cinema</span>
+              <span class="index-pill">04</span>
+            </div>
+            <h3 class="project-card-title liquid-heading">
+              <a href="https://ivangonzalez.netlify.app/" target="_blank" rel="noopener noreferrer">
+                Audiovisual Portfolio ↗
+              </a>
+            </h3>
+            <p class="project-card-desc">
+              Minimalist audiovisual and post-production portfolio showcasing 3D modeling, compositing, and vertical cinema pieces.
+            </p>
+            <div class="tech-pills-wrap">
+              <span class="tech-pill">3D Modeling</span>
+              <span class="tech-pill">VFX Compositing</span>
+              <span class="tech-pill">Vertical Cinema</span>
+              <span class="tech-pill">Post-Production</span>
+            </div>
+          </div>
+
+          <div>
+            <svg class="card-wavy-divider" style="margin: 0 0 0.45rem;" viewBox="0 0 500 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 0 6 Q 25 1, 50 6 T 100 6 T 150 6 T 200 6 T 250 6 T 300 6 T 350 6 T 400 6 T 450 6 T 500 6"
+                    fill="none" stroke="#141413" stroke-width="1.15" />
+            </svg>
+            <div class="card-actions-bar">
+              <a href="https://ivangonzalez.netlify.app/" target="_blank" rel="noopener noreferrer" class="launch-pill-btn">
+                Open Portfolio ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="fourier-divider-wrap" data-divider-id="div-2" role="button" tabindex="0" aria-label="Animated wave divider. Activate to shift its phase.">
+    <svg class="fourier-divider-svg" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+
+  <section id="collaborate" class="collaborate-section">
+    <div class="container">
+      <div style="max-width: 780px; margin: 0 auto;">
+        <div class="organic-pill-badge">
+          Collaborate
+        </div>
+      </div>
+
+      <article class="pico-form-card">
+        <header style="margin-bottom: 1.5rem;">
+          <h2 class="serif-display liquid-heading" style="font-size: clamp(2.1rem, 4vw, 2.95rem); font-weight: 900; line-height: 1.06; margin: 0 0 0.5rem;">
+            Have an interface, shader, or tool in mind?
+          </h2>
+          <p style="color: var(--ink-muted); font-size: 0.98rem; margin: 0;">
+            Send a note below — whether it's a frontend build, creative coding prototype, or audiovisual web experiment.
+          </p>
+        </header>
+
+        <form id="collaborate-form">
+          <div class="pico-grid-2">
+            <label class="pico-field-label" for="sender-name">
+              Name
+              <input class="pico-pill-input" type="text" id="sender-name" name="name" placeholder="Your name or studio" required>
+            </label>
+            <label class="pico-field-label" for="sender-email">
+              Email
+              <input class="pico-pill-input" type="email" id="sender-email" name="email" placeholder="you@domain.com" required>
+            </label>
+          </div>
+
+          <label class="pico-field-label" for="sender-brief">
+            Project Brief
+            <textarea class="pico-pebble-textarea" id="sender-brief" name="brief" rows="3" placeholder="Tell me about what we can build together..." required></textarea>
+          </label>
+
+          <button type="submit" class="pico-submit-pill">Send Message to Iván →</button>
+        </form>
+
+        <div id="form-confirmation" class="form-feedback-pebble" role="status" aria-live="polite">
+          <strong>● Message logged!</strong>
+          <span id="form-confirmation-text" style="display: block; margin-top: 0.25rem;"></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="fourier-divider-wrap" data-divider-id="div-3" role="button" tabindex="0" aria-label="Animated wave divider. Activate to shift its phase.">
+    <svg class="fourier-divider-svg" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+
+  <footer class="retro-footer-section">
+    <div class="container">
+      <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+        <div class="organic-pill-badge">
+          Connect
+        </div>
+        <span style="font-family: var(--font-pixel); font-size: 8.5px; padding: 0.42rem 0.9rem; border-radius: var(--radius-pill); background-color: var(--surface-card); border: 1.35px solid var(--ink);">
+          LET’S CONNECT
+        </span>
+      </div>
+
+      <div class="nes-pebble-box">
+        <span class="nes-floating-title-pill">ALTERNATIVY // 8-BIT CARD</span>
+
+        <svg class="card-wavy-divider" style="margin: 0.25rem 0 1.25rem;" viewBox="0 0 920 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 7 Q 23 1, 46 7 T 92 7 T 138 7 T 184 7 T 230 7 T 276 7 T 322 7 T 368 7 T 414 7 T 460 7 T 506 7 T 552 7 T 598 7 T 644 7 T 690 7 T 736 7 T 782 7 T 828 7 T 874 7 T 920 7"
+                fill="none" stroke="#141413" stroke-width="1.6" />
+        </svg>
+
+        <div class="nes-footer-columns">
+          <div>
+            <p style="font-size: 10px; color: var(--pistachio-ink); margin: 0 0 0.85rem;">LIVE PROJECTS</p>
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-start;">
+              <a href="https://curvaturas.netlify.app/" target="_blank" rel="noopener noreferrer" class="nes-pill-btn" style="background-color: var(--powder-blue);">
+                Curvaturas ↗
+              </a>
+              <a href="https://matchempleos.com.ar" target="_blank" rel="noopener noreferrer" class="nes-pill-btn" style="background-color: var(--pistachio);">
+                Match Empleos ↗
+              </a>
+              <a href="https://opticareyesbsas.com.ar" target="_blank" rel="noopener noreferrer" class="nes-pill-btn" style="background-color: var(--powder-blue);">
+                Óptica Reyes ↗
+              </a>
+              <a href="https://ivangonzalez.netlify.app/" target="_blank" rel="noopener noreferrer" class="nes-pill-btn" style="background-color: var(--buttercream);">
+                Portfolio Audiovisual ↗
+              </a>
+            </div>
+          </div>
+          <div><a href="#top" class="nes-pill-btn" style="background-color: var(--bg-paper);">↑ BACK TO TOP</a></div>
+        </div>
+      </div>
+
+      <p style="text-align: center; font-family: var(--font-pixel); font-size: 8.5px; color: var(--ink-muted); margin: 2rem 0 0;">
+        © 2026 Iván González (Alternativy). All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bentSvg = document.getElementById('bent-space-svg');
+      if (bentSvg) {
+        const W = 1440;
+        const H = 900;
+        const step = 36;
+        const wells = [
+          { cx: 1030, cy: 255, strength: 17500, radiusSq: 46000 },
+          { cx: 350, cy: 675, strength: -14000, radiusSq: 52000 }
+        ];
+
+        function warpCoord(x, y) {
+          let dx = 0;
+          let dy = 0;
+          for (let i = 0; i < wells.length; i++) {
+            const w = wells[i];
+            const vx = x - w.cx;
+            const vy = y - w.cy;
+            const distSq = vx * vx + vy * vy;
+            const pull = w.strength / (distSq + w.radiusSq);
+            dx -= vx * pull;
+            dy -= vy * pull;
+          }
+          dx += Math.sin(y * 0.0065) * 9.5;
+          dy += Math.cos(x * 0.0052) * 8.5;
+          return { x: (x + dx).toFixed(1), y: (y + dy).toFixed(1) };
+        }
+
+        const gridGroup = document.createElementNS(svgNS, 'g');
+        gridGroup.setAttribute('fill', 'none');
+        gridGroup.setAttribute('stroke', '#141413');
+        gridGroup.setAttribute('stroke-width', '1');
+
+        for (let x = -step * 2; x <= W + step * 2; x += step) {
+          let d = '';
+          const major = Math.abs(x) % (step * 4) === 0;
+          for (let y = -step; y <= H + step; y += 18) {
+            const pt = warpCoord(x, y);
+            d += (y === -step ? `M ${pt.x} ${pt.y}` : ` L ${pt.x} ${pt.y}`);
+          }
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('stroke-opacity', major ? '0.085' : '0.042');
+          gridGroup.appendChild(path);
+        }
+
+        for (let y = -step * 2; y <= H + step * 2; y += step) {
+          let d = '';
+          const major = Math.abs(y) % (step * 4) === 0;
+          for (let x = -step; x <= W + step; x += 18) {
+            const pt = warpCoord(x, y);
+            d += (x === -step ? `M ${pt.x} ${pt.y}` : ` L ${pt.x} ${pt.y}`);
+          }
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('stroke-opacity', major ? '0.085' : '0.042');
+          gridGroup.appendChild(path);
+        }
+
+        wells.forEach((well) => {
+          [92, 162].forEach((r, idx) => {
+            const ring = document.createElementNS(svgNS, 'circle');
+            ring.setAttribute('cx', well.cx);
+            ring.setAttribute('cy', well.cy);
+            ring.setAttribute('r', r);
+            ring.setAttribute('stroke-opacity', idx === 0 ? '0.09' : '0.05');
+            ring.setAttribute('stroke-dasharray', '3 5');
+            gridGroup.appendChild(ring);
+          });
+        });
+
+        bentSvg.appendChild(gridGroup);
+      }
+      const spiralGroup = document.getElementById('phyllotaxis-spiral');
+      if (spiralGroup) {
+        const palette = ['#1b499e', '#1f5132', '#141413', '#4e79a7', '#59a14f'];
+        const goldenAngle = 137.508;
+        for (let i = 1; i <= 46; i++) {
+          const deg = i * goldenAngle;
+          const r = 8 + Math.sqrt(i) * 14.6;
+          const sc = 0.42 + (i / 46) * 0.62;
+          const petal = document.createElementNS(svgNS, 'path');
+          petal.setAttribute('d', 'M 0,0 C 7,-6 18,-5 24,0 C 18,5 7,6 0,0 Z');
+          petal.setAttribute('fill', palette[i % palette.length]);
+          petal.setAttribute('fill-opacity', (0.86 - (i / 46) * 0.34).toFixed(2));
+          petal.setAttribute('transform', `rotate(${deg.toFixed(2)}) translate(${r.toFixed(1)}, 0) scale(${sc.toFixed(2)})`);
+          spiralGroup.appendChild(petal);
+        }
+      }
+      document.querySelectorAll('.kinetic-link').forEach((link) => {
+        const text = link.textContent;
+        link.textContent = '';
+        Array.from(text).forEach((ch, idx) => {
+          const span = document.createElement('span');
+          span.className = 'kinetic-char';
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          span.style.transitionDelay = `${idx * 16}ms`;
+          link.appendChild(span);
+        });
+      });
+      const turb = document.getElementById('type-turbulence');
+      let warpRaf = null;
+      let warpT = 0;
+
+      function startLiquidWarp() {
+        if (prefersReducedMotion || !turb || warpRaf) return;
+        function tick() {
+          warpT += 0.085;
+          const fx = (0.022 + Math.sin(warpT) * 0.012).toFixed(4);
+          const fy = (0.055 + Math.cos(warpT * 1.25) * 0.022).toFixed(4);
+          turb.setAttribute('baseFrequency', `${fx} ${fy}`);
+          warpRaf = requestAnimationFrame(tick);
+        }
+        warpRaf = requestAnimationFrame(tick);
+      }
+
+      function stopLiquidWarp() {
+        if (warpRaf) {
+          cancelAnimationFrame(warpRaf);
+          warpRaf = null;
+        }
+      }
+
+      document.querySelectorAll('.liquid-heading').forEach((h) => {
+        h.addEventListener('mouseenter', startLiquidWarp);
+        h.addEventListener('mouseleave', stopLiquidWarp);
+      });
+      const dividers = {
+        'div-1': {
+          fill: '#d8e6f3',
+          omega: 0.0085,
+          phase: 0.0,
+          speed: 0.65,
+          visible: true,
+          harmonics: [
+            { a: 14, n: 1, p: 0.0, v: 1.0 },
+            { a: 6, n: 2, p: 0.8, v: 1.45 },
+            { a: 3, n: 3, p: 1.6, v: -0.85 }
+          ]
+        },
+        'div-2': {
+          fill: '#d9ead3',
+          omega: 0.0075,
+          phase: 0.45,
+          speed: 0.55,
+          visible: true,
+          harmonics: [
+            { a: 12, n: 1, p: 0.2, v: 1.0 },
+            { a: 8, n: 2, p: 1.1, v: -1.3 },
+            { a: 4, n: 3, p: 2.0, v: 1.75 },
+            { a: 2, n: 4, p: 0.5, v: 0.9 }
+          ]
+        },
+        'div-3': {
+          quantized: true,
+          stepX: 20,
+          stepY: 4,
+          fill: '#f2ebd9',
+          omega: 0.009,
+          phase: 0.9,
+          speed: 0.72,
+          visible: true,
+          harmonics: [
+            { a: 11, n: 1, p: 0.0, v: 1.0 },
+            { a: 6, n: 2, p: 0.6, v: 1.35 },
+            { a: 4, n: 3, p: 1.4, v: -1.1 },
+            { a: 2.5, n: 4, p: 2.1, v: 1.6 },
+            { a: 1.5, n: 5, p: 0.9, v: -0.75 }
+          ]
+        }
+      };
+
+      function evalFourier(x, y0, cfg, echoLag = 0) {
+        let y = y0;
+        for (let i = 0; i < cfg.harmonics.length; i++) {
+          const h = cfg.harmonics[i];
+          const drift = cfg.phase * h.v + echoLag * (i % 2 === 0 ? 1 : -0.8);
+          y += h.a * Math.sin(h.n * cfg.omega * x + drift + h.p);
+        }
+        return y;
+      }
+
+      function buildCatmullBezier(pts, yOff) {
+        let d = `M ${pts[0].x.toFixed(1)} ${(pts[0].y + yOff).toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i === 0 ? i : i - 1];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = (p1.y + yOff) + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = (p2.y + yOff) - (p3.y - p1.y) / 6;
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${(p2.y + yOff).toFixed(1)}`;
+        }
+        return d;
+      }
+
+      function initDividerNodes(wrap) {
+        const id = wrap.getAttribute('data-divider-id');
+        const cfg = dividers[id];
+        const svg = wrap.querySelector('svg');
+        if (!cfg || !svg) return null;
+
+        svg.innerHTML = '';
+
+        const band = document.createElementNS(svgNS, 'path');
+        band.setAttribute('fill', cfg.fill);
+        band.setAttribute('fill-opacity', cfg.quantized ? '0.95' : '0.94');
+
+        const lowerStroke = document.createElementNS(svgNS, 'path');
+        lowerStroke.setAttribute('fill', 'none');
+        lowerStroke.setAttribute('stroke', '#141413');
+        lowerStroke.setAttribute('stroke-width', cfg.quantized ? '0.95' : '0.9');
+        lowerStroke.setAttribute('stroke-opacity', '0.45');
+
+        const upperStroke = document.createElementNS(svgNS, 'path');
+        upperStroke.setAttribute('fill', 'none');
+        upperStroke.setAttribute('stroke', '#141413');
+        upperStroke.setAttribute('stroke-width', cfg.quantized ? '1.75' : '1.65');
+
+        if (cfg.quantized) {
+          lowerStroke.setAttribute('shape-rendering', 'crispEdges');
+          upperStroke.setAttribute('shape-rendering', 'crispEdges');
+        }
+
+        svg.appendChild(band);
+        svg.appendChild(lowerStroke);
+        svg.appendChild(upperStroke);
+
+        cfg.nodes = {
+          band,
+          lowerStroke,
+          upperStroke,
+        };
+        return cfg;
+      }
+
+      function updateFourierDivider(cfg, now = 0) {
+        if (!cfg || !cfg.nodes) return;
+        const { band, lowerStroke, upperStroke, chip } = cfg.nodes;
+        const W = 1440;
+        const y0 = 36;
+        if (cfg.quantized) {
+          const stepX = cfg.stepX || 20;
+          const stepY = cfg.stepY || 4;
+          const offset = 9;
+          const qTop = [];
+          const qBot = [];
+
+          for (let x = 0; x <= W; x += stepX) {
+            const rawTop = evalFourier(x + stepX * 0.5, y0, cfg, 0);
+            const rawBot = evalFourier(x + stepX * 0.5, y0, cfg, -0.35);
+            qTop.push({ x, y: y0 + Math.round((rawTop - y0) / stepY) * stepY });
+            qBot.push({ x, y: y0 + Math.round((rawBot - y0) / stepY) * stepY + offset });
+          }
+
+          let topD = `M ${qTop[0].x} ${qTop[0].y}`;
+          for (let i = 0; i < qTop.length; i++) {
+            const nextX = i + 1 < qTop.length ? qTop[i + 1].x : W;
+            topD += ` H ${nextX}`;
+            if (i + 1 < qTop.length) topD += ` V ${qTop[i + 1].y}`;
+          }
+
+          let bottomD = `M ${qBot[0].x} ${qBot[0].y}`;
+          for (let i = 0; i < qBot.length; i++) {
+            const nextX = i + 1 < qBot.length ? qBot[i + 1].x : W;
+            bottomD += ` H ${nextX}`;
+            if (i + 1 < qBot.length) bottomD += ` V ${qBot[i + 1].y}`;
+          }
+
+          let ribbonD = topD;
+          for (let i = qBot.length - 1; i >= 0; i--) {
+            const rightX = i + 1 < qBot.length ? qBot[i + 1].x : W;
+            ribbonD += ` L ${rightX} ${qBot[i].y} H ${qBot[i].x}`;
+          }
+          ribbonD += ' Z';
+
+          band.setAttribute('d', ribbonD);
+          lowerStroke.setAttribute('d', bottomD);
+          upperStroke.setAttribute('d', topD);
+        } else {
+          const topPts = [];
+          const botPts = [];
+          for (let x = 0; x <= W; x += 10) {
+            topPts.push({ x, y: evalFourier(x, y0, cfg, 0) });
+            botPts.push({ x, y: evalFourier(x, y0, cfg, -0.32) });
+          }
+
+          const topCurve = buildCatmullBezier(topPts, 0);
+          const bottomCurve = buildCatmullBezier(botPts, 8);
+          const revBotPts = [...botPts].reverse();
+          const revBottom = buildCatmullBezier(revBotPts, 8).replace(/^M [^C]+/, '');
+          const lastBot = botPts[botPts.length - 1];
+          const ribbonBand = `${topCurve} L ${lastBot.x.toFixed(1)} ${(lastBot.y + 8).toFixed(1)} ${revBottom} Z`;
+
+          band.setAttribute('d', ribbonBand);
+          lowerStroke.setAttribute('d', bottomCurve);
+          upperStroke.setAttribute('d', topCurve);
+        }
+      }
+
+      const dividerEntries = [];
+      const dividerObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              const id = entry.target.getAttribute('data-divider-id');
+              if (dividers[id]) {
+                dividers[id].visible = entry.isIntersecting;
+              }
+            });
+          }, { rootMargin: '120px 0px 120px 0px' })
+        : null;
+
+      document.querySelectorAll('.fourier-divider-wrap').forEach((wrap) => {
+        const cfg = initDividerNodes(wrap);
+        if (!cfg) return;
+        dividerEntries.push(cfg);
+        updateFourierDivider(cfg, 0);
+
+        if (dividerObserver) {
+          dividerObserver.observe(wrap);
+        }
+        function injectPhaseImpulse() {
+          const impulseTotal = Math.PI / 2;
+          if (prefersReducedMotion) {
+            cfg.phase += impulseTotal;
+            updateFourierDivider(cfg, performance.now());
+            return;
+          }
+          let applied = 0;
+          const t0 = performance.now();
+          function burst(now) {
+            const t = Math.min((now - t0) / 360, 1);
+            const ease = 1 - Math.pow(1 - t, 3);
+            const targetApplied = impulseTotal * ease;
+            cfg.phase += targetApplied - applied;
+            applied = targetApplied;
+            if (t < 1) requestAnimationFrame(burst);
+          }
+          requestAnimationFrame(burst);
+        }
+
+        wrap.addEventListener('click', injectPhaseImpulse);
+        wrap.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            injectPhaseImpulse();
+          }
+        });
+      });
+      if (!prefersReducedMotion && dividerEntries.length > 0) {
+        let lastFrameTime = performance.now();
+        function animateDividerPhases(now) {
+          const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+          lastFrameTime = now;
+
+          for (let i = 0; i < dividerEntries.length; i++) {
+            const cfg = dividerEntries[i];
+            if (cfg.visible) {
+              cfg.phase += cfg.speed * dt;
+              updateFourierDivider(cfg, now);
+            }
+          }
+          requestAnimationFrame(animateDividerPhases);
+        }
+        requestAnimationFrame(animateDividerPhases);
+      }
+      const form = document.getElementById('collaborate-form');
+      const feedback = document.getElementById('form-confirmation');
+      const feedbackText = document.getElementById('form-confirmation-text');
+
+      if (form && feedback && feedbackText) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const email = document.getElementById('sender-email').value.trim();
+          feedbackText.textContent = `Thanks, ${name || 'friend'}! Your project brief from ${email} has been logged — Iván will reply shortly.`;
+          feedback.style.display = 'block';
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
