@@ -522,6 +522,104 @@
       margin-top: 0.25rem;
     }
 
+
+    .value-proposition-card {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.15rem;
+      background: var(--surface-card);
+      border: 1.75px solid var(--ink);
+      border-radius: 38px;
+      padding: clamp(1.4rem, 3vw, 2rem);
+      box-shadow: 0 14px 30px rgba(20, 20, 19, 0.08), 5px 6px 0 var(--ink);
+    }
+
+    .value-proposition-kicker {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--pistachio);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .value-proposition-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .value-proposition-title span {
+      font-style: italic;
+      font-weight: 400;
+      background: var(--powder-blue);
+      border-radius: 0.35em;
+      padding: 0 0.12em;
+    }
+
+    .value-proposition-copy {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .value-proposition-list {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .value-proposition-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .value-proposition-list li::before {
+      content: "↗";
+      flex: 0 0 auto;
+      color: var(--cobalt-ink);
+      font-weight: 900;
+    }
+
+    .value-proposition-cta {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.15rem;
+      border: 1.4px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .value-proposition-cta:hover {
+      transform: translate(-2px, -2px);
+      background: var(--powder-blue);
+      color: var(--ink);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+
     .fourier-divider-wrap {
       position: relative;
       z-index: 3;
@@ -1022,48 +1120,20 @@
         </div>
       </div>
 
-      <aside class="phyllotaxis-card" aria-label="Abstract botanical illustration">
-        <div class="pixel-card-header">
-
-        </div>
-
-        <svg class="card-wavy-divider" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 0 6 Q 15 1, 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6"
-                fill="none" stroke="#141413" stroke-width="1.4" />
-        </svg>
-
-        <div class="phyllotaxis-viewport">
-          <svg viewBox="0 0 420 260" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract botanical spiral illustration">
-            <g filter="url(#paperDisplacement)" opacity="0.82">
-              <circle cx="115" cy="122" r="82" fill="#d9ead3" />
-              <circle cx="305" cy="136" r="80" fill="#d8e6f3" />
-              <ellipse cx="210" cy="176" rx="116" ry="52" fill="#f2ebd9" />
-            </g>
-
-            <g id="phyllotaxis-spiral" transform="translate(210, 130)"></g>
-
-            <g fill="none" stroke="#141413" stroke-opacity="0.45" stroke-width="1.35">
-              <path d="M 16 130 C 110 24, 310 236, 404 130" />
-              <path d="M 16 146 C 125 44, 295 216, 404 114" />
-              <circle cx="210" cy="130" r="76" stroke-dasharray="4 4" />
-              <circle cx="210" cy="130" r="106" stroke-dasharray="2 5" />
-            </g>
-
-            <rect x="168" y="114" width="84" height="32" rx="16" ry="16" fill="#ffffff" stroke="#141413" stroke-width="1.75" />
-          </svg>
-        </div>
-
-        <div class="pixel-metrics-grid">
-        </div>
-
-        <svg class="card-wavy-divider" style="margin: 0.7rem 0 0.35rem;" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 0 6 Q 15 11, 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6"
-                fill="none" stroke="#141413" stroke-width="1.4" />
-        </svg>
-
-        <div class="pixel-card-footer">
-
-        </div>
+      <aside class="value-proposition-card" aria-label="What I build and deliver">
+        <span class="value-proposition-kicker">From concept to product</span>
+        <h2 class="value-proposition-title">
+          I turn complex ideas into <span>useful digital experiences.</span>
+        </h2>
+        <p class="value-proposition-copy">
+          I combine frontend development, creative technology and audiovisual thinking to build interfaces that are clear, distinctive and ready to work in the real world.
+        </p>
+        <ul class="value-proposition-list">
+          <li>Production-ready websites and applications</li>
+          <li>Interactive, generative and WebGL experiences</li>
+          <li>AI-powered features and connected workflows</li>
+        </ul>
+        <a class="value-proposition-cta" href="#collaborate">Have a project? Let’s talk ↗</a>
       </aside>
     </div>
   </header>
