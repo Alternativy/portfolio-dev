@@ -325,6 +325,14 @@
       transform-origin: 200px 200px;
     }
 
+    .energy-orb .orb-lines > g {
+      transform-box: view-box;
+      transform-origin: 200px 200px;
+      animation-name: orb-line-spin;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
     @keyframes orb-float {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-9px); }
@@ -332,6 +340,11 @@
 
     @keyframes orb-rotation {
       to { transform: rotate(360deg); }
+    }
+
+    @keyframes orb-line-spin {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
     }
 
     @keyframes orb-pulse {
@@ -345,7 +358,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .energy-orb, .energy-orb .orb-lines, .energy-orb .orb-core {
+      .energy-orb, .energy-orb .orb-lines, .energy-orb .orb-lines > g, .energy-orb .orb-core {
         animation: none !important;
       }
     }
@@ -1523,6 +1536,13 @@
       const svgNS = 'http://www.w3.org/2000/svg';
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const bentSvg = document.getElementById('bent-space-svg');
+      const orbCurves = document.querySelectorAll('.energy-orb .orb-lines > g');
+      orbCurves.forEach((curve, index) => {
+        const duration = 34 + ((index * 7) % 19);
+        curve.style.animationDuration = `${duration}s`;
+        curve.style.animationDirection = index < Math.ceil(orbCurves.length / 2) ? 'normal' : 'reverse';
+        curve.style.animationDelay = `-${(duration * ((index * 0.137) % 1)).toFixed(2)}s`;
+      });
       if (bentSvg) {
         const W = 1440;
         const H = 900;
